@@ -5,7 +5,13 @@ if (!process.env.MONGODB_URI) {
 }
 
 const uri = process.env.MONGODB_URI;
-const options = {};
+const options = {
+  // Cluster0 is shared by several D79 apps, so keep this app's share of connections small.
+  // appName labels these connections in Atlas.
+  appName: 'd79-crawls',
+  maxPoolSize: 5,
+  maxIdleTimeMS: 60_000,
+};
 
 let client: MongoClient;
 let clientPromise: Promise<MongoClient>;
